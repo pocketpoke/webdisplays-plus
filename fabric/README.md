@@ -1,10 +1,12 @@
-# WebDisplays for Fabric 26.3
+# WebDisplays+ for Fabric 26.3
 
 This alpha implements the Web Screen with the original block ID and texture. The Forge 1.20.1 sources and build remain in the parent project. Use a fresh test world. Legacy block entity data and other Forge blocks are unsupported.
 
 ## Build and install
 
-Run from the repository root in Windows PowerShell with a Prism instance that has already launched Minecraft 26.3 with Fabric Loader 0.20.1, Fabric API 0.170.0-26.3 and the Java 25 epsilon runtime.
+For the ready-to-install jar and standalone build, see the [WebDisplays+ installation guide](../README.md#install). The following steps use an existing Prism instance.
+
+Run from the repository root in Windows PowerShell with a Prism instance that has already launched Minecraft 26.3 with Fabric Loader 0.20.1, Fabric API 0.170.0+26.3 and the Java 25 epsilon runtime.
 
 ```powershell
 .\fabric\build.ps1 -Install

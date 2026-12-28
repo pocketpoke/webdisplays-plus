@@ -1,0 +1,17 @@
+4508D006323F24FA02876310C192D739AF56516EB259000AC50F0909A68C9A2D https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar
+2CBD119BF1961C28788310963DC80BA65F58CDEEC1DD139C8BDB1240FAA2C36F https://libraries.minecraft.net/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar
+DC573E1FCA4FD5454F4A5FD3D7DA2DF03002876A4175BAFC14A95980DD7713B3 https://libraries.minecraft.net/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar
+521672866582633A412C82171D3CFA416ECACCDF05A43BAF809C16F9AEC07068 https://libraries.minecraft.net/com/mojang/authlib/10.0.77/authlib-10.0.77.jar
+9D09CF4819DE83DFCD38BCB212D5F2227131791CEF3ABBFCA3321D6FB2B9A64D https://libraries.minecraft.net/com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar
+3547CB1DA8993FB7EBD42494D0E78997D2CFBE90C421F5EFD022863E6909941E https://libraries.minecraft.net/com/mojang/datafixerupper/10.0.21/datafixerupper-10.0.21.jar
+CC36AE9FBD0B03FE755EB4EB4424CA53B59CFD297D7FD47D49E5B1059BEDED6C https://libraries.minecraft.net/io/netty/netty-buffer/4.2.16.Final/netty-buffer-4.2.16.Final.jar
+9825EE68A0DC4CD2B53E2F532502401B2211BAD9B77E8B04882D9E64487283FF https://libraries.minecraft.net/io/netty/netty-common/4.2.16.Final/netty-common-4.2.16.Final.jar
+9094AE67D01D0AD246F886F11AD557FC2E79C72CBF3FEED83E1512A8AE90A74A https://libraries.minecraft.net/it/unimi/dsi/fastutil/8.5.18/fastutil-8.5.18.jar
+FECA4DB853371704338621C120ACC5CC32300D8AF635FA42414B6213301E216B https://libraries.minecraft.net/org/joml/joml/1.10.9/joml-1.10.9.jar
+7B751D952061954D5ABFED7181C1F645D336091B679891591D63329C622EB832 https://libraries.minecraft.net/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+DCB33ABCBD946553176BB668BE80D7ADC60CB9D919AB5C71FB01FC51CACC4C8F https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar
+544753F5E49C53580949B9F1FC341F0E434991303C93D5A428FBAAFAACC2CD69 https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.jar
+46EECA5471833C3CF5DA3C1DA015B41E3BB3EB16DD3DA03F366886DA10096751 https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.jar
+03F0065023BFC3045D71BFB99872451D9AD5A0800A5A0DAC34AB8C7D5C134F5D https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar
+D0C5A082E07410AAFF9DE7AB196AA6B4236002870F9BA3AD5C1260FCCE5110AD https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar
+B09D2387498D66F1ABAF68A88AD7D26E9F59D2A3EB75E6F7C4CD25B4972CE63B https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.170.0+26.3/fabric-api-0.170.0+26.3.jar
