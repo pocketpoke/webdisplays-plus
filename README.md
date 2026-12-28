@@ -1,4 +1,6 @@
 # WebDisplays
+The [Minecraft 26.3 Fabric alpha](fabric/README.md) builds separately from the original Forge project. See its guide for installation, controls and current limitations.
+
 WebDisplays is a mod for creating and interacting with web browsers in Minecraft. You can create screens in your world and browse the internet.
 
 WebDisplays was originally written by montoyo. It is currently maintained by CinemaMod Group.

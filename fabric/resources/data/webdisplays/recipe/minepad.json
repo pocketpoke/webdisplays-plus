@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["III", "ISI", "IRI"],
+  "key": {"I":"minecraft:iron_nugget", "S":"webdisplays:screen", "R":"minecraft:redstone"},
+  "result": {"id":"webdisplays:minepad"}
+}
