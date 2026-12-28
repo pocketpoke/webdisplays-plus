@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "webdisplays",
-  "version": "3.0.0-alpha.17+26.3",
+  "version": "3.0.0-alpha.18+26.3",
   "name": "WebDisplays",
   "license": "MIT",
   "mixins": [{"config":"webdisplays.client.mixins.json","environment":"client"}],

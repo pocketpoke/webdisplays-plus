@@ -10,9 +10,13 @@ Run from the repository root in Windows PowerShell with a Prism instance that ha
 .\fabric\build.ps1 -Install
 ```
 
-The Windows build requires the stable [Brave Browser](https://brave.com/download/) in its usual per-user or Program Files location and the Windows .NET Framework 4 C# compiler. Close Minecraft before installing. The script compiles the Fabric jar and a small Windows launcher from `BraveHost.cs`. It installs them under `mods` and `config/webdisplays-brave` in Fabulously Optimized(2). Omit `-Install` to build only. Use `-Instance` and `-Prism` to override the instance folder name and launcher root.
+Building requires the Windows .NET Framework 4 C# compiler. The script bundles the launcher compiled from `BraveHost.cs` inside the Fabric jar. Close Minecraft before installing. The `-Install` option copies the jar to the Fabulously Optimized(2) mods folder. Omit it to build only. Use `-Instance` and `-Prism` to override the instance folder name and launcher root.
 
 ### Brave on Windows
+
+On Windows x64, the mod downloads the [official stable Brave ZIP](https://github.com/brave/brave-browser/releases/latest) when a display first opens or a tablet session resumes. You need internet access for this first download (about 252 MiB). No desktop Brave installation is required. The browser screen shows progress. If setup fails, check `logs/latest.log` and press **R** in the browser screen to retry.
+
+WebDisplays checks the archive size and SHA-256 digest before extracting to `webdisplays-runtime/win64` inside the Minecraft instance. It checks for updates on first use in a new game process if at least 24 hours have passed since the last successful check. If GitHub's release API is unavailable, it uses the cached browser or a pinned download on first install. Failed updates leave the working runtime in place. To force a fresh download, close Minecraft and remove only `webdisplays-runtime/win64`.
 
 WebDisplays runs Brave in headless mode. Each display tab has a separate page in the same dedicated browser process. Two anonymous pipes carry DevTools Protocol commands, input and JPEG frames between Java and Brave. The launcher passes the pipe handles to Brave and monitors the game process. No debugging port is opened. Minecraft uploads the newest frame to a texture for the browser interface, tablet, PiP or wall. Encoding and decoding frames can cost more CPU than the old MCEF path.
 

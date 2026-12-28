@@ -30,8 +30,10 @@ final class BraveRuntime {
     static synchronized BraveRuntime get() {
         if (instance != null && instance.host.isAlive() && !instance.failed) return instance;
         if (System.nanoTime() < retryAfter) return null;
+        var installed = BraveInstaller.poll();
+        if (installed == null) return null;
         try {
-            instance = new BraveRuntime();
+            instance = new BraveRuntime(installed);
             return instance;
         } catch (IOException e) {
             retryAfter = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
@@ -40,18 +42,15 @@ final class BraveRuntime {
         }
     }
 
-    private BraveRuntime() throws IOException {
+    static String status() {
+        return System.nanoTime() < retryAfter ? "Brave could not start. Check latest.log." : BraveInstaller.status();
+    }
+
+    private BraveRuntime(BraveInstaller.Installation installed) throws IOException {
         Path dir = FabricLoader.getInstance().getConfigDir().resolve("webdisplays-brave").toAbsolutePath();
-        Path exe = null;
-        for (String key : List.of("LOCALAPPDATA","ProgramFiles","ProgramFiles(x86)")) {
-            String root = System.getenv(key);
-            if (root == null) continue;
-            Path candidate = Path.of(root,"BraveSoftware","Brave-Browser","Application","brave.exe");
-            if (Files.isRegularFile(candidate)) { exe = candidate; break; }
-        }
-        if (exe == null) throw new IOException("Install Brave Browser for Windows");
+        Files.createDirectories(dir);
         Path profile = dir.resolve("profile");
-        host = new ProcessBuilder(dir.resolve("BraveHost.exe").toString(), exe.toString(),
+        host = new ProcessBuilder(installed.launcher().toString(), installed.browser().toString(),
                 profile.toString(), Long.toString(ProcessHandle.current().pid()))
                 .redirectError(ProcessBuilder.Redirect.DISCARD).start();
         send(null,"Target.setDiscoverTargets",Map.of("discover",true),null);

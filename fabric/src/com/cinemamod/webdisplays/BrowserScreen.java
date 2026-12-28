@@ -102,7 +102,8 @@ final class BrowserScreen extends Screen {
         lastHealth = minecraft.player.getHealth();
         if (view == null) {
             var runtime = BraveRuntime.get();
-            if (runtime == null) { status = "Brave could not start. Check latest.log."; return; }
+            if (runtime == null) { status = BraveRuntime.status(); return; }
+            status = "";
             if (panel == null) view = MinePad.start(minecraft, runtime);
             else {
                 if (!wall.equals(Wall.find(minecraft.level, hit, wall.face()))) { onClose(); return; }
@@ -302,6 +303,7 @@ final class BrowserScreen extends Screen {
     }
     @Override public boolean keyPressed(KeyEvent e) {
         if (e.isEscape()) { onClose(); return true; }
+        if (view == null && e.key() == SDL_SCANCODE_R) BraveInstaller.retry();
         if (view == null || view.closed) return true;
         if (e.hasControlDown()) {
             switch (e.key()) {
@@ -328,6 +330,7 @@ final class BrowserScreen extends Screen {
         return true;
     }
     @Override public boolean charTyped(CharacterEvent e) {
+        if (view == null) return true;
         if (editing) address.charTyped(e);
         else if (view != null && !view.closed) view.browser.onCharTyped(e);
         return true;

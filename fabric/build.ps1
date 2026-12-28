@@ -35,6 +35,9 @@ $sources = (Get-ChildItem "$PSScriptRoot\src" -Recurse -Filter *.java).FullName
 & "$bin\javac.exe" -proc:none -encoding UTF-8 -cp "$classpath;$deps\META-INF\jars\*" -d $classes $sources
 if ($LASTEXITCODE) { throw 'Compilation failed' }
 Copy-Item "$PSScriptRoot\resources\*" $classes -Recurse
+$native = "$classes\webdisplays\native\win64"
+New-Item -ItemType Directory -Force $native | Out-Null
+Copy-Item "$build\BraveHost.exe" $native
 Copy-Item "$PSScriptRoot\..\LICENSE" $classes
 $assets = "$classes\assets\webdisplays"
 New-Item -ItemType Directory -Force "$assets\textures\block" | Out-Null
@@ -49,8 +52,5 @@ $mod = "$build\webdisplays-fabric-26.3.jar"
 if ($LASTEXITCODE) { throw 'Packaging failed' }
 Write-Output $mod
 if ($Install) {
-    $brave = "$Prism\instances\$Instance\minecraft\config\webdisplays-brave"
-    New-Item -ItemType Directory -Force $brave | Out-Null
-    Copy-Item "$build\BraveHost.exe" $brave
     Copy-Item $mod $mods
 }

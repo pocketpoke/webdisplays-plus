@@ -81,8 +81,8 @@ public final class MinePad {
         }
         if (pending == null) return;
         var runtime = BraveRuntime.get();
-        if (runtime != null)
-            session = new DisplaysClient.View(null, pending, runtime, Sessions.path(mc, null, null), null);
+        if (runtime == null) return;
+        session = new DisplaysClient.View(null, pending, runtime, Sessions.path(mc, null, null), null);
         pending = null;
     }
 
